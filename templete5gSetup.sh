@@ -84,12 +84,16 @@ sleep $SleepTime
 timesLooped=0
 while [[ -z "$(cat $FilePath/ricLogs/srsenb.log | grep "RIC state -> ESTABLISHED")" ]] 
 do 
+    trap_add 'exit 0' INT
     sleep 10
     timesLooped=$(( $timesLooped + 1 ))
     echo "Have checked for the ${timesLooped} time. You may need to restart the e2term-alpha pod if it takes to long.  "
     echo "Use the following command if needed. Make sure to exit! Use crtl + C"
     echo "sudo kubectl delete pod -n ricplt -l app=ricplt-e2term-alpha "
 done
+
+trap 'kill -s SIGINT '"${pidSRSEPC}"'; echo " srsepc stopped " ' INT
+trap_add 'kill -s SIGINT '"${pidSRSENB}"'; echo "srsenb stopped"' INT
 
 current=$(find $FilePath/* -maxdepth 0 -type d | grep -c .)
 filler=1
