@@ -1,0 +1,7 @@
+python3 multi_ue.py
+iperf3 -s -B 172.16.0.1 -p 5006 -i 1
+iperf3 -s -B 172.16.0.1 -p 5020 -i 1
+iperf3 -s -B 172.16.0.1 -p 5021 -i 1
+sudo ip netns exec ue1 iperf3 -c 172.16.0.1 -p 5006 -i 1 -t 36000 -R -b 40M
+sudo ip netns exec ue2 iperf3 -c 172.16.0.1 -p 5020 -i 1 -t 36000 -R -b 10M
+sudo ip netns exec ue3 iperf3 -c 172.16.0.1 -p 5021 -i 1 -t 36000 -R -b 15M
