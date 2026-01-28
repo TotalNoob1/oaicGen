@@ -101,7 +101,7 @@ if [[ "$confFile" ]]; then
             TEMPNAME=$(mktemp $(echo $line | cut -f2 -d " ")XXXX)
             rm $TEMPNAME
 
-            echo "$(echo $line | cut -f2 -d " ") $(echo $line | cut --complement -f1 -d " " | cut --complement -f1 -d " ") > \$FilePath/rictest_\${actual}/$TEMPNAME.log 2>&1 & $TEMPNAME=\$!" >> $TEMP_FILE
+            echo "$(echo $line | cut -f2 -d " ") $(echo $line | cut --complement -f1 -d " " | cut --complement -f1 -d " ") > \$FilePath/test_\${actual}/$TEMPNAME.log 2>&1 & $TEMPNAME=\$!" >> $TEMP_FILE
             echo "trap_add 'kill -s SIGINT '"\${$TEMPNAME}"'; echo "$TEMPNAME stopped" '" INT  >> $TEMP_FILE
             echo 'echo "'$TEMPNAME' is running with PID ${'"$TEMPNAME"'}."'  >> $TEMP_FILE
 
